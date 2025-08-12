@@ -1,0 +1,199 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Расширенный font stack */
+  transition: background-image 0.5s ease-in-out; /* Более плавный переход */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat; /* Добавлено для надежности */
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+  background-image: url('assets/summer-bg.jpg');
+  padding: 20px; /* Защита от прилипания к краям на мобильных */
+}
+
+.container {
+  text-align: center;
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 30px;
+  border-radius: 15px;
+  max-width: 500px;
+  width: 100%;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  margin: 20px;
+}
+
+h1 {
+  margin-bottom: 30px;
+  color: #FFA500;
+  font-size: 2.2rem;
+  font-weight: 600;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.button {
+  width: 100px;
+  height: 100px;
+  border-radius: 12px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s ease;
+  background-color: rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  overflow: hidden; /* чтобы псевдоэлементы не выступали */
+}
+
+/* Содержимое кнопки выше оверлея */
+.button > * {
+  position: relative;
+  z-index: 2;
+}
+
+.button img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* Оверлей при hover (используем ::before) */
+.button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.3);
+  transition: opacity 0.3s;
+  opacity: 0;
+  border-radius: inherit;
+  z-index: 1;
+}
+
+.button:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.button:hover::before {
+  opacity: 1;
+}
+
+.button.active {
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+/* Иконка паузы
+   Используем ::after для отрисовки двух полос через фон-градиент,
+   при этом она располагается выше оверлея и выше содержимого */
+.button.paused::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40%;
+  height: 40%;
+  background-image: url('assets/icons/pause.svg');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  z-index: 3;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+/* Контролы громкости */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  width: 100%;
+}
+
+.controls input[type="range"] {
+  width: 70%;
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.2);
+  outline: none;
+  border-radius: 10px;
+  height: 8px;
+  cursor: pointer;
+}
+
+/* WebKit thumb */
+.controls input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  background: white;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s;
+}
+
+.controls input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Firefox thumb/track */
+.controls input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  background: white;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+.controls input[type="range"]::-moz-range-track {
+  background: rgba(255, 255, 255, 0.2);
+  height: 8px;
+  border-radius: 10px;
+}
+
+/* IE fallback */
+.controls input[type="range"]::-ms-thumb {
+  width: 18px;
+  height: 18px;
+  background: white;
+  border-radius: 50%;
+}
+
+#volumeValue {
+  font-size: 1.1em;
+  min-width: 40px;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* Фокус для клавиатуры */
+.button:focus {
+  outline: 2px solid rgba(255, 165, 0, 0.6);
+  outline-offset: 2px;
+}

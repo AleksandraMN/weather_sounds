@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Weather sounds</title>
+   <link rel="stylesheet" href="styles.css" />
+</head>
+<body>  
+  <div class="container">
+    <h1>Weather sounds</h1>
+
+    <!-- Кнопки звуков -->
+    <div class="buttons">
+      <div class="button" data-sound="forest" data-bg="assets/summer-bg.jpg">
+        <img src="assets/icons/sun.svg" alt="Лес">
+      </div>
+      <div class="button" data-sound="rain" data-bg="assets/rainy-bg.jpg">
+        <img src="assets/icons/cloud-rain.svg" alt="Дождь">
+      </div>
+      <div class="button" data-sound="snow" data-bg="assets/winter-bg.jpg">
+        <img src="assets/icons/cloud-snow.svg" alt="Снег">
+      </div>
+    </div>
+
+    <!-- Регулятор громкости -->
+    <div class="controls">
+      <input type="range" id="volume" min="0" max="1" step="0.01" value="0.7" />
+      <span id="volumeValue">70%</span>
+    </div>
+  </div>
+
+  <audio id="audioPlayer"></audio>
+  
+  <script src="dist/main.js"></script>
+
+</body>
+</html>
